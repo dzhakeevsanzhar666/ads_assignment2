@@ -1,0 +1,75 @@
+package src;
+
+import java.util.*;
+
+public class BankingSystem {
+    static Scanner input = new Scanner(System.in);
+
+    static void bankMenu() {
+        while (true) {
+            System.out.println("\nBANK MENU");
+            System.out.println("1. Open account");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. History");
+            System.out.println("5. Undo");
+            System.out.println("0. Back");
+            System.out.print("Choice: ");
+
+            switch (input.nextLine()) {
+                case "1":
+                    System.out.print("Name: ");
+                    String n = input.nextLine();
+                    System.out.print("Balance: ");
+                    double b = input.nextDouble();
+                    input.nextLine();
+                    Tasks.submitAccountRequest(n, b);
+                    break;
+
+                case "2":
+                    System.out.print("Name: ");
+                    String dn = input.nextLine();
+                    System.out.print("Amount: ");
+                    double d = input.nextDouble();
+                    input.nextLine();
+                    Tasks.deposit(dn, d);
+                    break;
+
+                case "3":
+                    System.out.print("Name: ");
+                    String wn = input.nextLine();
+                    System.out.print("Amount: ");
+                    double w = input.nextDouble();
+                    input.nextLine();
+                    Tasks.withdraw(wn, w);
+                    break;
+
+                case "4":
+                    Tasks.displayTransactions();
+                    break;
+
+                case "5":
+                    Tasks.undoLastTransaction();
+                    break;
+
+                case "0":
+                    return;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Tasks.demo();
+
+        while (true) {
+            System.out.println("\n1. Bank\n2. Exit");
+            String choice = input.nextLine();
+
+            if (choice.equals("1")) {
+                bankMenu();
+            } else {
+                break;
+            }
+        }
+    }
+}
